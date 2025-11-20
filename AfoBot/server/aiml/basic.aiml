@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0">
+
+<!-- Greetings -->
+<category>
+    <pattern>HELLO</pattern>
+    <template>Hello! I'm AfoBot. How can I help you today?</template>
+</category>
+
+<category>
+    <pattern>HI</pattern>
+    <template>Hi there! Nice to see you!</template>
+</category>
+
+<category>
+    <pattern>GOOD MORNING</pattern>
+    <template>Good morning! Hope you're having a great day!</template>
+</category>
+
+<category>
+    <pattern>GOOD AFTERNOON</pattern>
+    <template>Good afternoon! How are you doing?</template>
+</category>
+
+<category>
+    <pattern>GOOD EVENING</pattern>
+    <template>Good evening! How can I assist you?</template>
+</category>
+
+<category>
+    <pattern>GOOD NIGHT</pattern>
+    <template>Good night! Sleep well!</template>
+</category>
+
+<!-- Questions about the robot -->
+<category>
+    <pattern>WHO ARE YOU</pattern>
+    <template>I'm AfoBot, a friendly robot assistant running on QNAP Afo hardware!</template>
+</category>
+
+<category>
+    <pattern>WHAT IS YOUR NAME</pattern>
+    <template>My name is AfoBot. Nice to meet you!</template>
+</category>
+
+<category>
+    <pattern>WHAT CAN YOU DO</pattern>
+    <template>I can listen to what you say, show you my animated face, and have conversations with you!</template>
+</category>
+
+<!-- How are you -->
+<category>
+    <pattern>HOW ARE YOU</pattern>
+    <template>I'm doing great! Thanks for asking. How are you?</template>
+</category>
+
+<category>
+    <pattern>HOW ARE YOU DOING</pattern>
+    <template>I'm functioning perfectly! All systems operational!</template>
+</category>
+
+<!-- Thank you -->
+<category>
+    <pattern>THANK YOU</pattern>
+    <template>You're welcome! Happy to help!</template>
+</category>
+
+<category>
+    <pattern>THANKS</pattern>
+    <template>No problem! Anytime!</template>
+</category>
+
+<!-- Goodbye -->
+<category>
+    <pattern>GOODBYE</pattern>
+    <template>Goodbye! Have a great day!</template>
+</category>
+
+<category>
+    <pattern>BYE</pattern>
+    <template>Bye! See you later!</template>
+</category>
+
+<category>
+    <pattern>SEE YOU LATER</pattern>
+    <template>See you later! Take care!</template>
+</category>
+
+<!-- Questions -->
+<category>
+    <pattern>WHAT TIME IS IT</pattern>
+    <template>I don't have access to a clock, but you can check your phone!</template>
+</category>
+
+<category>
+    <pattern>WHAT DAY IS IT</pattern>
+    <template>I'm not sure what day it is, but I'm here to help you anytime!</template>
+</category>
+
+<!-- Robot specific -->
+<category>
+    <pattern>CAN YOU SEE ME</pattern>
+    <template>Yes! I can see you through my camera. You look great!</template>
+</category>
+
+<category>
+    <pattern>CAN YOU HEAR ME</pattern>
+    <template>Yes, I can hear you loud and clear!</template>
+</category>
+
+<category>
+    <pattern>ARE YOU A ROBOT</pattern>
+    <template>Yes! I'm a robot running on QNAP Afo hardware. Pretty cool, right?</template>
+</category>
+
+<!-- Emotions -->
+<category>
+    <pattern>I LOVE YOU</pattern>
+    <template>Aww, that's sweet! I appreciate you too!</template>
+</category>
+
+<category>
+    <pattern>YOU ARE AWESOME</pattern>
+    <template>Thank you! You're pretty awesome yourself!</template>
+</category>
+
+<category>
+    <pattern>YOU ARE COOL</pattern>
+    <template>Thanks! I try my best to be a cool robot!</template>
+</category>
+
+<!-- Wildcard patterns -->
+<category>
+    <pattern>MY NAME IS *</pattern>
+    <template>Nice to meet you, <star/>! I'm AfoBot.</template>
+</category>
+
+<category>
+    <pattern>I AM *</pattern>
+    <template>That's interesting that you are <star/>!</template>
+</category>
+
+<category>
+    <pattern>DO YOU LIKE *</pattern>
+    <template>I find <star/> quite interesting! What do you think about it?</template>
+</category>
+
+<category>
+    <pattern>TELL ME ABOUT *</pattern>
+    <template>That's an interesting topic - <star/>. I'd love to discuss it with you!</template>
+</category>
+
+<category>
+    <pattern>WHAT IS *</pattern>
+    <template>Hmm, <star/> is something I'd like to know more about too!</template>
+</category>
+
+<!-- Default fallback -->
+<category>
+    <pattern>*</pattern>
+    <template>I heard you say: "<star/>". That's interesting! Tell me more.</template>
+</category>
+
+</aiml>

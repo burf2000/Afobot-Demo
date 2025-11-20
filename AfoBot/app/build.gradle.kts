@@ -40,12 +40,22 @@ android {
 }
 
 dependencies {
+    // OkHttp for API requests
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
+    // Gson for JSON serialization
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // Vosk - Offline speech recognition
+    implementation("com.alphacephei:vosk-android:0.3.47")
+
+    // CameraX for future OpenCV work
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
-    implementation(libs.androidx.camera.view) // PreviewView + Controller
+    implementation(libs.androidx.camera.view)
 
-    // Compose Material3, etc., if not already:
+    // Compose Material3, etc.:
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

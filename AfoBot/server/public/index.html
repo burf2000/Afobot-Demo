@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfoBot Dashboard</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .status {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .status.connected {
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        .status.disconnected {
+            background: rgba(244, 67, 54, 0.3);
+        }
+
+        .messages-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .message-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease-out;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 20px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #667eea;
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            line-height: 1.5;
+        }
+
+        .message-response {
+            background: #f5f5f5;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .message-response strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .message-timestamp {
+            color: #999;
+            font-size: 0.9em;
+            text-align: right;
+        }
+
+        .no-messages {
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            padding: 60px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .message-card {
+                grid-template-columns: 1fr;
+            }
+
+            .message-image {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AfoBot Dashboard</h1>
+
+        <div id="status" class="status disconnected">
+            Connecting to server...
+        </div>
+
+        <div id="messages" class="messages-container">
+            <div class="no-messages">
+                Waiting for messages from AfoBot...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+        const messagesContainer = document.getElementById('messages');
+        const statusElement = document.getElementById('status');
+
+        // Connection status
+        socket.on('connect', () => {
+            console.log('Connected to server');
+            statusElement.textContent = 'Connected to AfoBot Server';
+            statusElement.className = 'status connected';
+        });
+
+        socket.on('disconnect', () => {
+            console.log('Disconnected from server');
+            statusElement.textContent = 'Disconnected from server';
+            statusElement.className = 'status disconnected';
+        });
+
+        // Load initial messages
+        socket.on('initial-messages', (messages) => {
+            console.log('Received initial messages:', messages.length);
+            if (messages.length > 0) {
+                messagesContainer.innerHTML = '';
+                messages.reverse().forEach(message => {
+                    addMessageToDOM(message);
+                });
+            }
+        });
+
+        // New message received
+        socket.on('new-message', (message) => {
+            console.log('New message:', message);
+
+            // Remove "no messages" placeholder if present
+            const noMessages = messagesContainer.querySelector('.no-messages');
+            if (noMessages) {
+                noMessages.remove();
+            }
+
+            // Add new message to top
+            addMessageToDOM(message, true);
+        });
+
+        function addMessageToDOM(message, prepend = false) {
+            const messageCard = document.createElement('div');
+            messageCard.className = 'message-card';
+
+            const timestamp = new Date(message.timestamp).toLocaleString();
+
+            messageCard.innerHTML = `
+                ${message.image ? `<img src="${message.image}" alt="Camera capture" class="message-image">` : ''}
+                <div class="message-content">
+                    <div class="message-text">
+                        "${message.sentence}"
+                    </div>
+                    <div class="message-response">
+                        <strong>AfoBot Response:</strong>
+                        ${message.response}
+                    </div>
+                    <div class="message-timestamp">
+                        ${timestamp}
+                    </div>
+                </div>
+            `;
+
+            if (prepend) {
+                messagesContainer.insertBefore(messageCard, messagesContainer.firstChild);
+            } else {
+                messagesContainer.appendChild(messageCard);
+            }
+        }
+    </script>
+</body>
+</html>
